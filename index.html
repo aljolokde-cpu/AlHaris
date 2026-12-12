@@ -30,6 +30,16 @@ main{flex:1;overflow-y:auto;padding:0 16px 100px;scroll-behavior:smooth}
 .hero{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0 10px}
 .lbl{color:var(--mut);font-size:14px}
 .big{font:800 76px/1 Tajawal;letter-spacing:-2px;margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.emergency-num{font-size:82px;display:inline-block;padding:7px 20px 12px;border-radius:24px;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,var(--in)));color:var(--acink);box-shadow:0 12px 28px #0002;animation:emPulse 3s ease-in-out infinite}
+@keyframes emPulse{0%,100%{box-shadow:0 10px 24px #0002;transform:translateY(0)}50%{box-shadow:0 14px 32px #0e8a5f30;transform:translateY(-2px)}}
+.stats3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.statbox{border-radius:18px;padding:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.statbox small{font-size:12px;color:var(--mut);font-weight:700}
+.statbox b{font:800 34px/1.15 Tajawal;font-variant-numeric:tabular-nums}
+.statbox span{font-size:11px;color:var(--mut)}
+.worker-stat{border-inline-start:5px solid #0e8a5f}.staff-stat{border-inline-start:5px solid #6a4fd8}
+.statbox b.bump{animation:numPop .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes numPop{0%{transform:scale(.75);opacity:.35}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px}
 .seg .ind{position:absolute;inset-block:4px;inset-inline-start:4px;width:calc(50% - 4px);background:var(--ac);border-radius:14px;transition:transform .38s cubic-bezier(.3,1.3,.5,1)}
 .seg[data-s=s] .ind{transform:translateX(calc(var(--d)*100%))}
@@ -125,8 +135,15 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transpare
 .pc.on{border-inline-start-color:var(--in)}.pc[draggable=true]{cursor:grab;touch-action:pan-y}.pc[draggable=true]:active{cursor:grabbing}.pc[draggable=true]::after{content:'⠿';position:absolute;inset-inline-end:12px;top:10px;color:var(--mut);opacity:.55}.pc{position:relative}
 .pc.n{animation:rin .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
 .pc.f-e{animation:fe .6s}.pc.f-x{animation:fx .6s}
-.pc .top{display:flex;align-items:center;gap:12px}
-.pc .who{flex:1;min-width:0}.pc .who b{display:block;font-size:19px;font-weight:800;overflow-wrap:anywhere}.pc .who small{color:var(--mut)}
+.pc .top{display:flex;align-items:center;gap:10px;min-width:0}
+.pc .who{flex:1;min-width:0}.pc .who b{display:block;font-size:18px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}.pc .who small{display:block;color:var(--mut);line-height:1.45;overflow-wrap:anywhere}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.pc .meta span{font-size:11px;padding:3px 8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--mut)}
+.pc .av{flex:none;width:46px;height:46px;border-radius:15px;font-size:18px}
+.pc .eb{flex:none;width:34px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:19px}
+.pc .bt{margin-top:8px;padding-top:9px;border-top:1px solid var(--line)}
+.pc .idn{margin:9px 0 4px}
+@media(max-width:380px){.pc{padding:11px}.pc .top{gap:7px}.pc .av{width:40px;height:40px}.pc .who b{font-size:16px}.ck{padding:0 13px;font-size:14px}}
 .eb{width:40px;height:40px;border-radius:12px;font-size:22px;color:var(--mut)}
 .idn{display:block;width:100%;text-align:start;margin:10px 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .idn small{display:block;color:var(--mut);font-size:12px}
@@ -154,8 +171,8 @@ let S={l:'ar',sec:'w',step:1,tab:'g',th:'',c:[
 {id:1,n:'عمال',s:'w',en:0,ex:0},{id:2,n:'مقاولو الباطن',s:'w',en:0,ex:0},{id:3,n:'موظفون',s:'s',en:0,ex:0},{id:4,n:'استشاريون',s:'s',en:0,ex:0},{id:5,n:'زوار',s:'s',en:0,ex:0}],
 e:[],log:[],sh:[],empSort:'company'},edit=false,q='',pf='a',pco='';
 try{const v=JSON.parse(localStorage.getItem('hares1')||'null');if(v&&v.c)S=v}catch(_){}
-S.al=S.al||[];S.empSort=S.empSort||'company';S.e=S.e||[];S.e.forEach((p,i)=>{if(p.ord==null)p.ord=i});const save=()=>{try{localStorage.setItem('hares1',JSON.stringify(S))}catch(_){}};
-const L=(a,b)=>S.l=='ar'?a:b,t=k=>T[S.l][k]||k,ins=c=>c.en-c.ex,tot=s=>S.c.filter(c=>!s||c.s==s).reduce((a,c)=>a+ins(c),0);
+S.al=S.al||[];S.empSort=S.empSort||'company';S.e=S.e||[];S.sec='w';S.e.forEach((p,i)=>{if(p.ord==null)p.ord=i});const save=()=>{try{localStorage.setItem('hares1',JSON.stringify(S))}catch(_){}};
+const L=(a,b)=>S.l=='ar'?a:b,t=k=>T[S.l][k]||k,ins=c=>c.en-c.ex,tot=s=>{const workers=S.c.filter(c=>c.s=='w').reduce((a,c)=>a+ins(c),0),staff=S.e.filter(p=>p.on).length;return s=='w'?workers:s=='s'?staff:workers+staff};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const tm=ts=>new Date(ts).toLocaleTimeString(S.l=='ar'?'ar-u-nu-latn':'en-GB',{hour:'2-digit',minute:'2-digit'});
 const m=$('#m');
@@ -168,14 +185,18 @@ function go(anim){chrome();({g:vGate,p:vPpl,l:vLog})[S.tab]();if(anim){m.classLi
 const row=(c,i)=>`<div class="row" style="--i:${i}" data-id="${c.id}"><div class="nm"><b>${esc(c.n)}</b><small><span>${t('en')} <u>${c.en}</u></span><span>${t('ex')} <u>${c.ex}</u></span></small></div><div class="num">${ins(c)}</div>${edit?`<button class="del" data-a="del" data-id="${c.id}">${t('del')}</button>`:`<button class="b x" data-a="x" data-id="${c.id}"><span>−</span><i>${t('ex')}</i></button><button class="b in" data-a="e" data-id="${c.id}"><span>+</span><i>${t('en')}</i></button>`}</div>`;
 function drawList(){const cs=S.c.filter(c=>c.s==S.sec);$('#list').innerHTML=cs.map(row).join('')||`<div class="empty"><b>${t('noc')}</b><div class="chips">${SG[S.sec].map(x=>`<button data-a="qc" data-v="${esc(L(x[0],x[1]))}">+ ${L(x[0],x[1])}</button>`).join('')}</div></div>`}
 function vGate(){
- m.innerHTML=`<div class="hero"><div class="lbl">${t('inside')}${S.site?': '+esc(S.site):''}</div><div class="big" id="big">0</div>
- <div class="seg" data-s="${S.sec}"><i class="ind"></i><button data-a="sec" data-v="w" class="${S.sec=='w'?'on':''}"><b id="tw">${tot('w')}</b>${t('w')}</button><button data-a="sec" data-v="s" class="${S.sec=='s'?'on':''}"><b id="ts">${tot('s')}</b>${t('s')}</button></div>
+ m.innerHTML=`<div class="hero"><div class="lbl">${L('إجمالي الموجودين في الموقع — للطوارئ','TOTAL PEOPLE ON SITE — EMERGENCY')}</div><div class="big emergency-num" id="big">0</div>
+ <div class="stats3">
+  <div class="statbox worker-stat"><small>${t('w')}</small><b id="tw">${tot('w')}</b><span>${L('عمال داخل الموقع','Workers inside')}</span></div>
+  <div class="statbox staff-stat"><small>${t('s')}</small><b id="ts">${tot('s')}</b><span>${L('موظفون داخل الموقع','Staff inside')}</span></div>
+ </div>
+ <div class="seg" data-s="w"><i class="ind"></i><button class="on" type="button" style="grid-column:1/-1;cursor:default">${L('عدادات العمال والمقاولين','Workers & contractors counters')}</button></div>
  <div class="tools"><div class="steps">${[1,5,10].map(n=>`<button data-a="step" data-v="${n}" class="${S.step==n?'on':''}">+${n}</button>`).join('')}</div><button class="ghost" data-a="sort">${t('sort')}</button></div></div>
  <div id="list"></div><div class="foot"><button class="ghost" data-a="addc">+ ${t('add')}</button><button class="ghost" data-a="edit">${edit?t('done'):t('edit')}</button></div>`;
  drawList();count($('#big'),0,tot())}
 function count(el,a,b){if(RM||a==b){el.textContent=b;el.dataset.v=b;return}const t0=performance.now();el.dataset.v=b;
  (function f(n){const p=Math.min(1,(n-t0)/450),e=1-Math.pow(1-p,3);el.textContent=Math.round(a+(b-a)*e);if(p<1&&+el.dataset.v==b)requestAnimationFrame(f)})(t0)}
-function hero(){const b=$('#big');if(!b)return;const to=tot();count(b,+b.textContent||0,to);$('#tw').textContent=tot('w');$('#ts').textContent=tot('s')}
+function hero(){const b=$('#big');if(!b)return;const to=tot();count(b,+b.textContent||0,to);[['#tw',tot('w')],['#ts',tot('s')]].forEach(([sel,n])=>{const el=$(sel);if(el&&+el.textContent!==n){el.textContent=n;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}})}
 function bump(c,k){const r=$('.row[data-id="'+c.id+'"]');if(r){r.querySelector('.num').innerHTML='<span class="r">'+ins(c)+'</span>';const u=r.querySelectorAll('small u');u[0].textContent=c.en;u[1].textContent=c.ex;if(k){r.classList.remove('f-e','f-x','no');void r.offsetWidth;r.classList.add('f-'+k)}}hero()}
 function toast(msg,fn){const el=$('#toast');$('#tm').textContent=msg;$('#tu').textContent=t('undo');$('#tu').onclick=()=>{fn();el.classList.remove('on')};el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),5000)}
 function act(c,k){const v=k=='e'?S.step:Math.min(S.step,ins(c));
@@ -195,13 +216,13 @@ function vPpl(){const cos=[...new Set(S.e.map(p=>p.c).filter(Boolean))];
  m.innerHTML=`<div class="hero" style="padding-bottom:6px"><div class="lbl">${t('employees')} · ${L('داخل الموقع الآن','Checked in now')}</div><div class="big" style="font-size:56px"><span id="pn">${S.e.filter(p=>p.on).length}</span><span style="font-size:24px;color:var(--mut)"> / ${S.e.length}</span></div><input class="s" id="q" placeholder="${t('srch')}" value="${esc(q)}" style="margin:4px 0 8px"><div class="chips2" id="fc">${[['a',L('الكل','All')],['i',L('داخل','Inside')],['o',L('خارج','Outside')]].map(x=>`<button data-a="pf" data-v="${x[0]}" class="${pf==x[0]?'on':''}">${x[1]}</button>`).join('')}<button data-a="hid" class="${S.hid?'on':''}">${L('إخفاء الهوية','Hide IDs')}</button>${cos.map(c=>`<button data-a="pco" data-v="${esc(c)}" class="${pco==c?'on':''}">${esc(c)}</button>`).join('')}</div><div class="chips2" style="margin-top:8px"><button data-a="empsort" data-v="company" class="${S.empSort=='company'?'on':''}">${t('group')}</button><button data-a="empsort" data-v="manual" class="${S.empSort=='manual'?'on':''}">${t('manual')}</button><button data-a="empsort" data-v="alpha" class="${S.empSort=='alpha'?'on':''}">${t('alpha')}</button></div><div class="lbl" style="margin-top:5px">${t('drag')}</div></div><div id="pl"></div>`;
  $('#q').oninput=e=>{q=e.target.value;pl()};pl()}
 const mask=i=>i.length>4?'••••'+i.slice(-4):i;
-const pc=(p,i)=>`<div class="pc ${p.on?'on':''}${i>=0?' n':''}" ${i>=0?`style="--i:${i}"`:''} data-pid="${p.id}" draggable="${S.empSort=='manual'?'true':'false'}"><div class="top"><div class="av">${esc(p.n.trim().slice(0,1))}</div><div class="who"><b>${esc(p.n)}</b><small>${esc([p.c,p.r].filter(Boolean).join(' · '))}</small></div>${S.empSort=='manual'?`<button class="eb" data-a="moveup" data-v="${p.id}" aria-label="Move up">↑</button><button class="eb" data-a="movedown" data-v="${p.id}" aria-label="Move down">↓</button>`:''}<button class="eb" data-a="pedit" data-v="${p.id}" aria-label="${t('edit')}">⋯</button></div>${p.i?`<button class="idn" data-a="rev"><small>${t('id')}</small><b>${esc(p.i)}</b></button>`:''}<div class="bt"><span class="st">${p.on?L('داخل','Inside')+(p.ts?L(' منذ ',' since ')+tm(p.ts):''):L('خارج الموقع','Outside')}</span><button class="ck ${p.on?'o':'i'}" data-a="chk" data-v="${p.id}">${p.on?L('تسجيل خروج','Check out'):L('تسجيل دخول','Check in')}</button></div></div>`;
+const pc=(p,i)=>`<div class="pc ${p.on?'on':''}${i>=0?' n':''}" ${i>=0?`style="--i:${i}"`:''} data-pid="${p.id}" draggable="${S.empSort=='manual'?'true':'false'}"><div class="top"><div class="av">${esc((p.n||'?').trim().slice(0,1))}</div><div class="who"><b>${esc(p.n||L('بدون اسم','Unnamed'))}</b><div class="meta">${p.c?`<span>${esc(p.c)}</span>`:''}${p.r?`<span>${esc(p.r)}</span>`:''}</div></div>${S.empSort=='manual'?`<button class="eb" data-a="moveup" data-v="${p.id}" aria-label="Move up">↑</button><button class="eb" data-a="movedown" data-v="${p.id}" aria-label="Move down">↓</button>`:''}<button class="eb" data-a="pedit" data-v="${p.id}" aria-label="${t('edit')}">✎</button></div><button class="idn" data-a="rev" ${!p.i?'disabled':''}><small>${t('id')}</small><b>${p.i?esc(p.i):L('غير مسجل','Not provided')}</b></button><div class="bt"><span class="st">${p.on?`● ${L('داخل الموقع','Inside')}${p.ts?L(' منذ ',' since ')+tm(p.ts):''}`:`○ ${L('خارج الموقع','Outside')}`}</span><button class="ck ${p.on?'o':'i'}" data-a="chk" data-v="${p.id}">${p.on?L('تسجيل خروج','Check out'):L('تسجيل دخول','Check in')}</button></div></div>`;
 const hdrP=()=>{const n=$('#pn');if(n)n.textContent=S.e.filter(p=>p.on).length};
 const dl=()=>`<datalist id="cl">${[...new Set(S.e.map(p=>p.c).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="rl">${[...new Set(S.e.map(p=>p.r).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
 function pup(p,k){const el=$('.pc[data-pid="'+p.id+'"]');if(!el){pl();hdrP();return}const w=document.createElement('div');w.innerHTML=pc(p,-1);const n=w.firstElementChild;if(el.classList.contains('rv'))n.classList.add('rv');if(k)n.classList.add(k);el.replaceWith(n);hdrP();
  if(k&&pf!='a'&&(pf=='i')!=!!p.on)setTimeout(()=>{n.animate([{opacity:1},{opacity:0,transform:'scale(.94)'}],{duration:260}).onfinish=()=>n.remove()},520)}
-function chk(p){p.pts=p.ts;p.on=!p.on;p.ts=p.on?Date.now():0;S.al.push({t:Date.now(),id:p.id,n:p.n,k:p.on?'in':'out'});if(S.al.length>500)S.al.shift();save();pup(p,p.on?'f-e':'f-x');navigator.vibrate&&navigator.vibrate(p.on?12:[10,30,10]);
- toast((p.on?L('دخول: ','In: '):L('خروج: ','Out: '))+p.n,()=>{S.al.pop();p.on=!p.on;p.ts=p.pts||0;save();pup(p,'')})}
+function chk(p){p.pts=p.ts;p.on=!p.on;p.ts=p.on?Date.now():0;S.al.push({t:Date.now(),id:p.id,n:p.n,k:p.on?'in':'out'});if(S.al.length>500)S.al.shift();save();pup(p,p.on?'f-e':'f-x');hero();navigator.vibrate&&navigator.vibrate(p.on?12:[10,30,10]);
+ toast((p.on?L('دخول: ','In: '):L('خروج: ','Out: '))+p.n,()=>{S.al.pop();p.on=!p.on;p.ts=p.pts||0;save();pup(p,'');hero()})}
 function pl(){const k=q.toLowerCase();let ls=S.e.filter(p=>(p.n+p.c+p.r+p.i).toLowerCase().includes(k)&&(pf=='a'||(pf=='i')==!!p.on)&&(!pco||p.c==pco));
  if(S.empSort=='alpha')ls.sort((a,b)=>a.n.localeCompare(b.n,S.l));
  else if(S.empSort=='manual')ls.sort((a,b)=>(a.ord??0)-(b.ord??0));
@@ -213,13 +234,13 @@ function pl(){const k=q.toLowerCase();let ls=S.e.filter(p=>(p.n+p.c+p.r+p.i).toL
  $('#pl').innerHTML=out||`<div class="empty">${t('emptyco')}</div>`;
 }
 function vLog(){const cur=S.log.slice().reverse().slice(0,40),sd=S.sh;
- m.innerHTML=`<div class="card"><div class="lbl">${t('cur')}</div><div class="big" style="font-size:52px">${tot()}</div>
+ m.innerHTML=`<div class="card"><div class="lbl">${L('إجمالي الموجودين — حالة الطوارئ','Total on site — Emergency')}</div><div class="big" style="font-size:52px">${tot()}</div><div class="stats3"><div class="statbox worker-stat"><small>${t('w')}</small><b>${tot('w')}</b></div><div class="statbox staff-stat"><small>${t('s')}</small><b>${tot('s')}</b></div></div>
  <button class="pri" data-a="rep">${t('rep')}</button><button class="pri" data-a="end" style="background:var(--outbg);color:var(--out)">${t('endsh')}</button></div>
  ${S.al.length?`<h2>${L('سجل الحضور','Attendance')}</h2><div class="card">${S.al.slice().reverse().slice(0,30).map(e=>`<div class="ev"><span>${esc(e.n)} <small>${tm(e.t)}</small></span><span class="${e.k=='in'?'e':'x'}">${e.k=='in'?L('دخول','In'):L('خروج','Out')}</span></div>`).join('')}</div>`:''}<h2>${t('ev')}</h2><div class="card">${cur.map(e=>`<div class="ev"><span>${esc(e.n)} <small>${tm(e.t)}</small></span><span class="${e.k}">${e.k=='e'?'+':'−'}${e.v}</span></div>`).join('')||`<div class="empty">${t('none')}</div>`}</div>
  ${S.log.length?`<button class="ghost" data-a="ulast" style="width:100%;height:46px">${t('ulast')}</button>`:''}
  <div class="card"><div class="lbl">${L('البيانات محفوظة محلياً على هذا الهاتف','Data is saved locally on this phone')}</div><button class="ghost" style="width:100%;margin-top:10px" data-a="backup">${L('تصدير نسخة احتياطية','Export backup')}</button><label class="ghost" style="display:block;text-align:center;padding:10px;margin-top:8px;border-radius:12px">${L('استيراد نسخة احتياطية','Import backup')}<input id="backupFile" type="file" accept="application/json" style="display:none"></label></div>
   ${sd.length?`<h2>${t('shifts')}</h2><div class="card">${sd.slice(0,10).map(x=>`<div class="ev"><span>${x.l} <small>${new Date(x.t).toLocaleDateString(S.l=='ar'?'ar-u-nu-latn':'en-GB')} ${tm(x.t)}</small></span><span>${t('en')} ${x.en} / ${t('ex')} ${x.ex} / ${t('inside').split(' ')[0]} ${x.in}</span></div>`).join('')}</div>`:''}`}
-function report(){const a=S.l=='ar',cs=S.c,W=900,H=300+cs.length*76+60,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+function report(){const a=S.l=='ar',cs=S.c.filter(c=>c.s=='w'),W=900,H=330+cs.length*76+60,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  x.fillStyle='#f6f7f2';x.fillRect(0,0,W,H);x.direction=a?'rtl':'ltr';const R=a?W-48:48,L=a?48:W-48,al=a?'right':'left',ar=a?'left':'right';
  const tx=(s,px,y,al_,f,col)=>{x.font=f+' Tajawal, sans-serif';x.fillStyle=col||'#14202b';x.textAlign=al_;x.fillText(s,px,y)};
  tx(t('app'),R,78,al,'800 46px');tx(new Date().toLocaleString(a?'ar-u-nu-latn':'en-GB'),R,118,al,'500 24px','#5d6b78');
@@ -237,7 +258,7 @@ document.addEventListener('drop',e=>{if(!dragPid)return;const target=e.target.cl
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,id=b.dataset.id,c=id&&S.c.find(x=>x.id==id);
  if(a=='e'||a=='x')act(c,a);
  else if(a=='tab'){S.tab=v;go(true)}
- else if(a=='sec'){S.sec=v;$('.seg').dataset.s=v;$$('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.v==v));drawList()}
+ else if(a=='sec'){S.sec='w';drawList()}
  else if(a=='step'){S.step=+v;$$('.steps button').forEach(x=>x.classList.toggle('on',x.dataset.v==v));save()}
  else if(a=='sort')sortNow();
  else if(a=='edit'){edit=!edit;go()}

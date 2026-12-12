@@ -1,19 +1,11 @@
 {
-  "name": "الحارس | Al-Hares",
-  "short_name": "الحارس",
-  "description": "Offline gate counter and employee register",
+  "name": "Al-Hares",
+  "short_name": "Al-Hares",
+  "description": "بوابة العمال والموظفين وحالات الطوارئ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#f3f4ef",
   "theme_color": "#14202b",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
