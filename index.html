@@ -155,6 +155,16 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transpare
 .ck:active{transform:scale(.92)}
 .ck.i{background:var(--in);color:var(--inink)}.ck.o{background:var(--outbg);color:var(--out);border:2px solid var(--out)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Al-Hares V3 visual system */
+.emergency-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:24px;background:radial-gradient(circle at 85% 10%,#244d4b 0,transparent 42%),linear-gradient(130deg,#152630,#10202a);color:#f4fbfc;overflow:hidden;position:relative;box-shadow:0 12px 28px #0002}
+.emergency-strip .lbl{color:#b3c6cf;font-weight:700;font-size:12px;letter-spacing:.04em}.emergency-strip .big{margin:3px 0 0;font-size:58px;line-height:1}.emergency-strip small{color:#5be0ae;font-weight:800;font-size:10px;letter-spacing:.13em}
+.pulse-ring{width:68px;height:68px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid #51d9ad66;color:#63e2b7;font-size:30px;position:relative;background:#51d9ad12}
+.pulse-ring:before,.pulse-ring:after{content:'';position:absolute;inset:-7px;border:1px solid #51d9ad55;border-radius:50%;animation:ringPulse 2.4s ease-out infinite}.pulse-ring:after{animation-delay:1.2s}@keyframes ringPulse{0%{transform:scale(.72);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.hero{padding-top:6px}.stats3{gap:8px;margin:9px 0}.statbox{padding:9px 12px;border-radius:16px}.statbox b{font-size:29px}.statbox span{font-size:10px}.seg{padding:5px;border-radius:17px}.seg .ind{background:linear-gradient(135deg,#35d49a,#1aa77d);box-shadow:0 4px 12px #16a77944}.seg button{font-weight:800;min-height:46px;justify-content:center;gap:0;color:var(--mut)}.seg button small{font-size:11px;opacity:.8}.seg button.on{color:#06261d}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.report-grid button{min-height:78px;border-radius:17px;padding:12px;text-align:start;background:var(--card);border:1px solid var(--line);font-weight:800;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:transform .2s,box-shadow .2s}.report-grid button:last-child{grid-column:1/-1;background:linear-gradient(120deg,#183a36,#1d2c3c);color:#eafff7;border:0}.report-grid button:active{transform:scale(.97)}.report-grid small{font-size:11px;color:var(--mut);font-weight:600}.report-grid button:last-child small{color:#9fdcc5}
+.gate-hint{font-size:12px;color:var(--mut);max-width:55%;line-height:1.35}.pc{box-shadow:0 5px 15px #00000008}.pc.on{box-shadow:inset 0 0 0 1px #35d49a33,0 7px 18px #35d49a0d}
+@media(max-width:380px){.emergency-strip{padding:12px}.emergency-strip .big{font-size:52px}.pulse-ring{width:56px;height:56px}.gate-hint{max-width:52%}}
 </style>
 </head>
 <body>
@@ -185,18 +195,19 @@ function go(anim){chrome();({g:vGate,p:vPpl,l:vLog})[S.tab]();if(anim){m.classLi
 const row=(c,i)=>`<div class="row" style="--i:${i}" data-id="${c.id}"><div class="nm"><b>${esc(c.n)}</b><small><span>${t('en')} <u>${c.en}</u></span><span>${t('ex')} <u>${c.ex}</u></span></small></div><div class="num">${ins(c)}</div>${edit?`<button class="del" data-a="del" data-id="${c.id}">${t('del')}</button>`:`<button class="b x" data-a="x" data-id="${c.id}"><span>−</span><i>${t('ex')}</i></button><button class="b in" data-a="e" data-id="${c.id}"><span>+</span><i>${t('en')}</i></button>`}</div>`;
 function drawList(){const cs=S.c.filter(c=>c.s==S.sec);$('#list').innerHTML=cs.map(row).join('')||`<div class="empty"><b>${t('noc')}</b><div class="chips">${SG[S.sec].map(x=>`<button data-a="qc" data-v="${esc(L(x[0],x[1]))}">+ ${L(x[0],x[1])}</button>`).join('')}</div></div>`}
 function vGate(){
- m.innerHTML=`<div class="hero"><div class="lbl">${L('إجمالي الموجودين في الموقع — للطوارئ','TOTAL PEOPLE ON SITE — EMERGENCY')}</div><div class="big emergency-num" id="big">0</div>
+ m.innerHTML=`<div class="hero"><div class="emergency-strip"><div><div class="lbl">${L('إجمالي الموجودين في الموقع','TOTAL PEOPLE ON SITE')}</div><div class="big emergency-num" id="big">${tot()}</div><small>${L('وضع الطوارئ','EMERGENCY ROLL CALL')}</small></div><div class="pulse-ring"><span>✚</span></div></div>
  <div class="stats3">
   <div class="statbox worker-stat"><small>${t('w')}</small><b id="tw">${tot('w')}</b><span>${L('عمال داخل الموقع','Workers inside')}</span></div>
   <div class="statbox staff-stat"><small>${t('s')}</small><b id="ts">${tot('s')}</b><span>${L('موظفون داخل الموقع','Staff inside')}</span></div>
  </div>
- <div class="seg" data-s="w"><i class="ind"></i><button class="on" type="button" style="grid-column:1/-1;cursor:default">${L('عدادات العمال والمقاولين','Workers & contractors counters')}</button></div>
- <div class="tools"><div class="steps">${[1,5,10].map(n=>`<button data-a="step" data-v="${n}" class="${S.step==n?'on':''}">+${n}</button>`).join('')}</div><button class="ghost" data-a="sort">${t('sort')}</button></div></div>
- <div id="list"></div><div class="foot"><button class="ghost" data-a="addc">+ ${t('add')}</button><button class="ghost" data-a="edit">${edit?t('done'):t('edit')}</button></div>`;
- drawList();count($('#big'),0,tot())}
+ <div class="seg" data-s="${S.sec}"><i class="ind"></i><button data-a="sec" data-v="w" class="${S.sec=='w'?'on':''}">${L('العمال','WORKERS')}<small>${tot('w')}</small></button><button data-a="sec" data-v="s" class="${S.sec=='s'?'on':''}">${L('الموظفون','STAFF')}<small>${tot('s')}</small></button></div>
+ <div class="tools" id="gatetools"><div class="steps">${[1,5,10].map(n=>`<button data-a="step" data-v="${n}" class="${S.step==n?'on':''}">+${n}</button>`).join('')}</div><button class="ghost" data-a="sort">${t('sort')}</button></div></div>
+ <div id="list"></div><div class="foot" id="gatefoot">${S.sec=='w'?`<button class="ghost" data-a="addc">+ ${t('add')}</button><button class="ghost" data-a="edit">${edit?t('done'):t('edit')}</button>`:`<button class="pri" data-a="addp">${t('addp')}</button>`}</div>`;
+ if(S.sec=='w')drawList();else drawGateStaff();count($('#big'),0,tot());hero()}
+function drawGateStaff(){const people=S.e.slice().sort((a,b)=>(a.c||'').localeCompare(b.c||'',S.l)||(a.n||'').localeCompare(b.n||'',S.l));$('#gatetools').innerHTML=`<div class="gate-hint">${L('سجّل حضور الموظفين من بطاقاتهم. يتحدّث عداد الطوارئ تلقائياً.','Check staff in or out from their cards. Emergency total updates automatically.')}</div><button class="ghost" data-a="tab" data-v="p">${L('إدارة الحافظة','Manage directory')}</button>`;$('#list').innerHTML=people.length?people.map((p,i)=>pc(p,i)).join(''):`<div class="empty">${t('emp')}<button class="pri" data-a="addp">${t('addp')}</button></div>`}
 function count(el,a,b){if(RM||a==b){el.textContent=b;el.dataset.v=b;return}const t0=performance.now();el.dataset.v=b;
  (function f(n){const p=Math.min(1,(n-t0)/450),e=1-Math.pow(1-p,3);el.textContent=Math.round(a+(b-a)*e);if(p<1&&+el.dataset.v==b)requestAnimationFrame(f)})(t0)}
-function hero(){const b=$('#big');if(!b)return;const to=tot();count(b,+b.textContent||0,to);[['#tw',tot('w')],['#ts',tot('s')]].forEach(([sel,n])=>{const el=$(sel);if(el&&+el.textContent!==n){el.textContent=n;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}})}
+function hero(){const b=$('#big');if(!b)return;const to=tot();count(b,+b.textContent||0,to);[['#tw',tot('w')],['#ts',tot('s')]].forEach(([sel,n])=>{const el=$(sel);if(el&&+el.textContent!==n){count(el,+el.textContent||0,n);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}})}
 function bump(c,k){const r=$('.row[data-id="'+c.id+'"]');if(r){r.querySelector('.num').innerHTML='<span class="r">'+ins(c)+'</span>';const u=r.querySelectorAll('small u');u[0].textContent=c.en;u[1].textContent=c.ex;if(k){r.classList.remove('f-e','f-x','no');void r.offsetWidth;r.classList.add('f-'+k)}}hero()}
 function toast(msg,fn){const el=$('#toast');$('#tm').textContent=msg;$('#tu').textContent=t('undo');$('#tu').onclick=()=>{fn();el.classList.remove('on')};el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),5000)}
 function act(c,k){const v=k=='e'?S.step:Math.min(S.step,ins(c));
@@ -219,7 +230,7 @@ const mask=i=>i.length>4?'••••'+i.slice(-4):i;
 const pc=(p,i)=>`<div class="pc ${p.on?'on':''}${i>=0?' n':''}" ${i>=0?`style="--i:${i}"`:''} data-pid="${p.id}" draggable="${S.empSort=='manual'?'true':'false'}"><div class="top"><div class="av">${esc((p.n||'?').trim().slice(0,1))}</div><div class="who"><b>${esc(p.n||L('بدون اسم','Unnamed'))}</b><div class="meta">${p.c?`<span>${esc(p.c)}</span>`:''}${p.r?`<span>${esc(p.r)}</span>`:''}</div></div>${S.empSort=='manual'?`<button class="eb" data-a="moveup" data-v="${p.id}" aria-label="Move up">↑</button><button class="eb" data-a="movedown" data-v="${p.id}" aria-label="Move down">↓</button>`:''}<button class="eb" data-a="pedit" data-v="${p.id}" aria-label="${t('edit')}">✎</button></div><button class="idn" data-a="rev" ${!p.i?'disabled':''}><small>${t('id')}</small><b>${p.i?esc(p.i):L('غير مسجل','Not provided')}</b></button><div class="bt"><span class="st">${p.on?`● ${L('داخل الموقع','Inside')}${p.ts?L(' منذ ',' since ')+tm(p.ts):''}`:`○ ${L('خارج الموقع','Outside')}`}</span><button class="ck ${p.on?'o':'i'}" data-a="chk" data-v="${p.id}">${p.on?L('تسجيل خروج','Check out'):L('تسجيل دخول','Check in')}</button></div></div>`;
 const hdrP=()=>{const n=$('#pn');if(n)n.textContent=S.e.filter(p=>p.on).length};
 const dl=()=>`<datalist id="cl">${[...new Set(S.e.map(p=>p.c).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="rl">${[...new Set(S.e.map(p=>p.r).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
-function pup(p,k){const el=$('.pc[data-pid="'+p.id+'"]');if(!el){pl();hdrP();return}const w=document.createElement('div');w.innerHTML=pc(p,-1);const n=w.firstElementChild;if(el.classList.contains('rv'))n.classList.add('rv');if(k)n.classList.add(k);el.replaceWith(n);hdrP();
+function pup(p,k){const el=$('.pc[data-pid="'+p.id+'"]');if(!el){if(S.tab=='g'&&S.sec=='s')drawGateStaff();else pl();hdrP();return}const w=document.createElement('div');w.innerHTML=pc(p,-1);const n=w.firstElementChild;if(el.classList.contains('rv'))n.classList.add('rv');if(k)n.classList.add(k);el.replaceWith(n);hdrP();
  if(k&&pf!='a'&&(pf=='i')!=!!p.on)setTimeout(()=>{n.animate([{opacity:1},{opacity:0,transform:'scale(.94)'}],{duration:260}).onfinish=()=>n.remove()},520)}
 function chk(p){p.pts=p.ts;p.on=!p.on;p.ts=p.on?Date.now():0;S.al.push({t:Date.now(),id:p.id,n:p.n,k:p.on?'in':'out'});if(S.al.length>500)S.al.shift();save();pup(p,p.on?'f-e':'f-x');hero();navigator.vibrate&&navigator.vibrate(p.on?12:[10,30,10]);
  toast((p.on?L('دخول: ','In: '):L('خروج: ','Out: '))+p.n,()=>{S.al.pop();p.on=!p.on;p.ts=p.pts||0;save();pup(p,'');hero()})}
@@ -235,19 +246,21 @@ function pl(){const k=q.toLowerCase();let ls=S.e.filter(p=>(p.n+p.c+p.r+p.i).toL
 }
 function vLog(){const cur=S.log.slice().reverse().slice(0,40),sd=S.sh;
  m.innerHTML=`<div class="card"><div class="lbl">${L('إجمالي الموجودين — حالة الطوارئ','Total on site — Emergency')}</div><div class="big" style="font-size:52px">${tot()}</div><div class="stats3"><div class="statbox worker-stat"><small>${t('w')}</small><b>${tot('w')}</b></div><div class="statbox staff-stat"><small>${t('s')}</small><b>${tot('s')}</b></div></div>
- <button class="pri" data-a="rep">${t('rep')}</button><button class="pri" data-a="end" style="background:var(--outbg);color:var(--out)">${t('endsh')}</button></div>
+ <div class="report-grid"><button data-a="rep" data-v="w">${L('تقرير العمال','Workers report')}<small>${tot('w')} ${L('داخل الموقع','inside')}</small></button><button data-a="rep" data-v="s">${L('تقرير الموظفين','Staff report')}<small>${tot('s')} ${L('داخل الموقع','inside')}</small></button><button data-a="rep" data-v="all">${L('تقرير الطوارئ','Emergency report')}<small>${tot()} ${L('إجمالي الموجودين','total on site')}</small></button></div><button class="pri" data-a="end" style="background:var(--outbg);color:var(--out)">${t('endsh')}</button></div>
  ${S.al.length?`<h2>${L('سجل الحضور','Attendance')}</h2><div class="card">${S.al.slice().reverse().slice(0,30).map(e=>`<div class="ev"><span>${esc(e.n)} <small>${tm(e.t)}</small></span><span class="${e.k=='in'?'e':'x'}">${e.k=='in'?L('دخول','In'):L('خروج','Out')}</span></div>`).join('')}</div>`:''}<h2>${t('ev')}</h2><div class="card">${cur.map(e=>`<div class="ev"><span>${esc(e.n)} <small>${tm(e.t)}</small></span><span class="${e.k}">${e.k=='e'?'+':'−'}${e.v}</span></div>`).join('')||`<div class="empty">${t('none')}</div>`}</div>
  ${S.log.length?`<button class="ghost" data-a="ulast" style="width:100%;height:46px">${t('ulast')}</button>`:''}
  <div class="card"><div class="lbl">${L('البيانات محفوظة محلياً على هذا الهاتف','Data is saved locally on this phone')}</div><button class="ghost" style="width:100%;margin-top:10px" data-a="backup">${L('تصدير نسخة احتياطية','Export backup')}</button><label class="ghost" style="display:block;text-align:center;padding:10px;margin-top:8px;border-radius:12px">${L('استيراد نسخة احتياطية','Import backup')}<input id="backupFile" type="file" accept="application/json" style="display:none"></label></div>
   ${sd.length?`<h2>${t('shifts')}</h2><div class="card">${sd.slice(0,10).map(x=>`<div class="ev"><span>${x.l} <small>${new Date(x.t).toLocaleDateString(S.l=='ar'?'ar-u-nu-latn':'en-GB')} ${tm(x.t)}</small></span><span>${t('en')} ${x.en} / ${t('ex')} ${x.ex} / ${t('inside').split(' ')[0]} ${x.in}</span></div>`).join('')}</div>`:''}`}
-function report(){const a=S.l=='ar',cs=S.c.filter(c=>c.s=='w'),W=900,H=330+cs.length*76+60,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
- x.fillStyle='#f6f7f2';x.fillRect(0,0,W,H);x.direction=a?'rtl':'ltr';const R=a?W-48:48,L=a?48:W-48,al=a?'right':'left',ar=a?'left':'right';
- const tx=(s,px,y,al_,f,col)=>{x.font=f+' Tajawal, sans-serif';x.fillStyle=col||'#14202b';x.textAlign=al_;x.fillText(s,px,y)};
- tx(t('app'),R,78,al,'800 46px');tx(new Date().toLocaleString(a?'ar-u-nu-latn':'en-GB'),R,118,al,'500 24px','#5d6b78');
- tx(t('inside'),R,190,al,'600 26px','#5d6b78');tx(String(tot()),L,200,ar,'800 88px','#0e8a5f');
- let y=262;[['w'],['s']].forEach(([s])=>{x.fillStyle='#14202b';x.fillRect(48,y-34,W-96,48);tx(t(s)+'  ('+tot(s)+')',R-(a?14:-14),y,al,'700 26px','#fff');y+=22;
-  cs.filter(c=>c.s==s).forEach(c=>{y+=56;tx(c.n,R,y,al,'600 28px');tx(String(ins(c)),L,y,ar,'800 34px');x.fillStyle='#dfe3dc';x.fillRect(48,y+16,W-96,2)});y+=52});
- return cv}
+function report(type='w'){const a=S.l=='ar',isStaff=type=='s',isAll=type=='all',title=isAll?L('تقرير حصر الطوارئ','EMERGENCY ROLL-CALL REPORT'):isStaff?L('تقرير الموظفين','STAFF ATTENDANCE REPORT'):L('تقرير العمال','WORKERS ATTENDANCE REPORT');const cs=isStaff?[]:S.c.filter(c=>c.s=='w');const people=isStaff||isAll?S.e.slice():[];const W=1000,H=420+cs.length*74+people.length*64,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const grad=x.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#101b25');grad.addColorStop(1,'#1c303c');x.fillStyle=grad;x.fillRect(0,0,W,H);x.direction=a?'rtl':'ltr';const R=a?W-64:64,L=a?64:W-64,al=a?'right':'left',ar=a?'left':'right';
+ const tx=(s,px,y,align,font,color)=>{x.font=font+' Tajawal, sans-serif';x.fillStyle=color||'#f3f7f8';x.textAlign=align;x.fillText(String(s),px,y)};
+ tx('AL-HARES  /  TADWEER MRF',R,68,al,'800 24px','#55d6a5');tx(title,R,126,al,'800 38px');tx(new Date().toLocaleString(a?'ar-u-nu-latn':'en-GB'),R,166,al,'500 20px','#a8bac5');
+ const total=isStaff?tot('s'):isAll?tot():tot('w'),label=isAll?L('إجمالي الموجودين','TOTAL ON SITE'):isStaff?L('الموظفون داخل الموقع','STAFF INSIDE'):L('العمال داخل الموقع','WORKERS INSIDE');
+ x.fillStyle='#203744';x.beginPath();x.roundRect(52,196,W-104,138,24);x.fill();tx(label,R,246,al,'700 22px','#b9cbd4');tx(total,L,310,ar,'800 76px','#55d6a5');
+ let y=390;if(type!='s'){tx(L('توزيع العمال حسب العدّاد','WORKERS BY COUNTER'),R,y,al,'800 25px','#55d6a5');y+=36;cs.forEach(c=>{tx(c.n,R,y,al,'600 23px');tx(ins(c),L,y,ar,'800 26px');x.strokeStyle='#39515d';x.beginPath();x.moveTo(52,y+17);x.lineTo(W-52,y+17);x.stroke();y+=65})}
+ if(people.length){if(type=='all'){y+=14;tx(L('تفاصيل الموظفين','STAFF ROSTER'),R,y,al,'800 25px','#55d6a5');y+=38}people.forEach(p=>{if(isAll&&!p.on)return;tx(p.n,R,y,al,'600 21px');tx([p.c,p.r].filter(Boolean).join(' · '),R,y+25,al,'400 16px','#a8bac5');tx(p.on?L('داخل','INSIDE'):L('خارج','OUTSIDE'),L,y,ar,'700 18px',p.on?'#55d6a5':'#ffae69');y+=60})}
+ tx(L('Generated by Al-Hares · Site gate register','Generated by Al-Hares · Site gate register'),R,H-28,al,'500 15px','#8298a5');return cv}
+
 function shiftEnd(){const h=new Date().getHours();S.sh.unshift({t:Date.now(),l:h>=6&&h<18?t('day'):t('night'),en:S.c.reduce((a,c)=>a+c.en,0),ex:S.c.reduce((a,c)=>a+c.ex,0),in:tot()});S.c.forEach(c=>{c.en=c.ex=0});S.log=[];save();go(true)}
 
 let dragPid=null;
@@ -258,14 +271,14 @@ document.addEventListener('drop',e=>{if(!dragPid)return;const target=e.target.cl
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,id=b.dataset.id,c=id&&S.c.find(x=>x.id==id);
  if(a=='e'||a=='x')act(c,a);
  else if(a=='tab'){S.tab=v;go(true)}
- else if(a=='sec'){S.sec='w';drawList()}
+ else if(a=='sec'){S.sec=v;save();$('.seg').dataset.s=v;$$('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.v==v));$('#gatefoot').innerHTML=v=='w'?`<button class="ghost" data-a="addc">+ ${t('add')}</button><button class="ghost" data-a="edit">${edit?t('done'):t('edit')}</button>`:`<button class="pri" data-a="addp">${t('addp')}</button>`;$('#gatetools').innerHTML=v=='w'?`<div class="steps">${[1,5,10].map(n=>`<button data-a="step" data-v="${n}" class="${S.step==n?'on':''}">+${n}</button>`).join('')}</div><button class="ghost" data-a="sort">${t('sort')}</button>`:`<div class="gate-hint">${L('سجّل حضور الموظفين من بطاقاتهم. يتحدّث عداد الطوارئ تلقائياً.','Check staff in or out from their cards. Emergency total updates automatically.')}</div><button class="ghost" data-a="tab" data-v="p">${L('إدارة الحافظة','Manage directory')}</button>`;if(v=='w')drawList();else drawGateStaff();}
  else if(a=='step'){S.step=+v;$$('.steps button').forEach(x=>x.classList.toggle('on',x.dataset.v==v));save()}
  else if(a=='sort')sortNow();
  else if(a=='edit'){edit=!edit;go()}
  else if(a=='del'){if(b.classList.contains('sure')){S.c=S.c.filter(x=>x.id!=id);save();go()}else{b.classList.add('sure');b.textContent=t('sure');setTimeout(()=>{b.classList.remove('sure');b.textContent=t('del')},2500)}}
  else if(a=='addc')form(t('add'),[['n',t('cn')]],v=>{S.c.push({id:Date.now(),n:v.n,s:S.sec,en:0,ex:0});save();S.tab='g';go(true);const l=$('#list');l.lastElementChild&&l.lastElementChild.scrollIntoView({block:'center'})});
  else if(a=='addp')form(t('newp'),[['n',t('nm')],['c',t('co'),'list="cl"'],['r',t('ro'),'list="rl"'],['i',t('id'),'inputmode="numeric"']],v=>{S.e.unshift({id:Date.now(),n:v.n,c:v.c,r:v.r,i:v.i,on:false,ts:0,ord:Date.now()});save();S.tab='p';go(true)},`<datalist id="cl">${[...new Set(S.e.map(p=>p.c).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="rl">${[...new Set(S.e.map(p=>p.r).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`);
- else if(a=='chk')chk(S.e.find(x=>x.id==v));
+ else if(a=='chk'){chk(S.e.find(x=>x.id==v));if(S.tab=='g'&&S.sec=='s')hero()}
  else if(a=='pf'){pf=v;$$('#fc [data-a=pf]').forEach(x=>x.classList.toggle('on',x.dataset.v==v));pl()}
  else if(a=='moveup'||a=='movedown'){const cur=S.e.find(p=>String(p.id)==String(v));const arr=S.e.filter(p=>S.empSort=='company'?p.c==cur?.c:true).sort((x,y)=>(x.ord??0)-(y.ord??0));const i=arr.indexOf(cur),j=i+(a=='moveup'?-1:1);if(cur&&i>=0&&j>=0&&j<arr.length){[arr[i].ord,arr[j].ord]=[arr[j].ord,arr[i].ord];save();pl()}}
   else if(a=='empsort'){S.empSort=v;save();pl();$$('#fc [data-a=empsort]').forEach(x=>x.classList.toggle('on',x.dataset.v==v))}
@@ -277,7 +290,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='ulast'){undo();go()}
  else if(a=='backup'){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='al-hares-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
   else if(a=='end')shiftEnd();
- else if(a=='rep'){const cv=report(),u=cv.toDataURL('image/png'),{o}=modal(`<h3>${t('rep')}</h3><p class="lbl">${t('rtip')}</p><img src="${u}" alt=""><button class="pri" id="sh">${t('share')}</button>`);
+ else if(a=='rep'){const kind=v||'w',cv=report(kind),u=cv.toDataURL('image/png'),{o}=modal(`<h3>${kind=='w'?L('تقرير العمال','Workers report'):kind=='s'?L('تقرير الموظفين','Staff report'):L('تقرير الطوارئ','Emergency report')}</h3><p class="lbl">${t('rtip')}</p><img src="${u}" alt=""><button class="pri" id="sh">${t('share')}</button>`);
   o.querySelector('#sh').onclick=()=>cv.toBlob(bl=>{try{navigator.share({files:[new File([bl],'report.png',{type:'image/png'})]})}catch(_){}})}
  else if(a=='qc'){S.c.push({id:Date.now(),n:v,s:S.sec,en:0,ex:0});save();drawList()}
  else if(a=='fab'&&S.tab=='p')fire('addp');
